@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html
+        xmlns:th="http://www.thymeleaf.org"
+        xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+        layout:decorate="~{admin/layout}"
+
+>
+<head>
+  <meta charset="UTF-8">
+  <title>Customer</title>
+</head>
+<body layout:fragment="layout">
+<div class="container-fluid">
+  <h1>Menu Page</h1>
+  <a href="/admin/customer/create" class="btn btn-outline-primary my-3">
+    <i class="bi bi-plus-lg"></i> Create
+  </a>
+  <table class="table table-striped">
+    <thead>
+    <tr>
+      <th scope="col">Id</th>
+      <th scope="col">Name</th>
+      <th scope="col">Description</th>
+      <th scope="col">ImageUrl</th>
+      <th scope="col">Profession</th>
+      <th scope="col">Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="customer : ${customers}">
+      <th th:text="${customer.id}" scope="row"></th>
+      <td th:text="${customer.name}"></td>
+      <td th:text="${customer.description}"></td>
+      <td th:text="${customer.imageUrl}"></td>
+      <td th:text="${customer.profession}"></td>
+      <td>
+        <a class="btn btn-warning" th:href="'/admin/customer/edit/'+${customer.id}">Edit</a>
+        <a class="btn btn-danger" th:href="'/admin/customer/remove/'+${customer.id}">Remove</a>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>

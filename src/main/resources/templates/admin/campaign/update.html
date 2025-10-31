@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html
+        xmlns:th="http://www.thymeleaf.org"
+        xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+        layout:decorate="~{admin/layout}"
+>
+<head>
+    <meta charset="UTF-8">
+    <title>Campaign</title>
+</head>
+<body layout:fragment="layout">
+<form class="container" method="post">
+    <div class="form-group">
+        <input type="hidden"
+               th:name="${_csrf.parameterName}"
+               th:value="${_csrf.token}"  />
+        <input name="name" th:value="${campaign.name}" type="text" class="form-control"/>
+        <input name="percent" th:value="${campaign.percent}" type="text" class="form-control"/>
+        <input name="imageUrl" th:value="${campaign.imageUrl}" type="text" class="form-control"/>
+        <input type="submit" class="btn btn-warning my-3" value="Update">
+    </div>
+</form>
+</body>
+</html>

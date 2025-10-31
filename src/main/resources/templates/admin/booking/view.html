@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html
+        xmlns:th="http://www.thymeleaf.org"
+        xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+        layout:decorate="~{admin/layout}"
+>
+<head>
+  <meta charset="UTF-8">
+  <title>View Bookings</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <style>
+    body {
+        background: #f4f6f9;
+    }
+
+    .container {
+        max-width: 700px;
+    }
+
+    .card {
+        border-radius: 12px;
+        overflow: hidden;
+        background: white;
+        box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-header {
+        background: linear-gradient(90deg, #007bff, #0056b3);
+        color: white;
+        font-size: 22px;
+        font-weight: bold;
+        padding: 16px;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .card-header i {
+        margin-right: 8px;
+    }
+
+    .contact-info {
+        padding: 20px;
+    }
+
+    .contact-info .info-group {
+        margin-bottom: 16px;
+    }
+
+    .info-label {
+        font-weight: bold;
+        color: #333;
+        font-size: 16px;
+    }
+
+    .info-value {
+        background: #eef2f7;
+        padding: 12px;
+        border-radius: 6px;
+        font-size: 16px;
+        color: #000;
+        font-weight: 500;
+    }
+
+    .message-box {
+        background: #eef2f7;
+        padding: 15px;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: 500;
+        color: #000;
+    }
+
+    .btn-back {
+        display: block;
+        width: 100%;
+        text-align: center;
+        padding: 10px;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: bold;
+        background: #007bff;
+        color: white;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .btn-back:hover {
+        background: #0056b3;
+    }
+  </style>
+</head>
+<body layout:fragment="layout">
+
+<div class="container mt-5">
+  <div class="card">
+    <div class="card-header">
+      <i class="fas fa-eye"></i> Booking Details
+    </div>
+    <div class="contact-info">
+      <div class="info-group">
+        <span class="info-label">Id:</span>
+        <div class="info-value" th:text="${booking.id}"></div>
+      </div>
+
+      <div class="info-group">
+        <span class="info-label">Name:</span>
+        <div class="info-value" th:text="${booking.name}"></div>
+      </div>
+
+      <div class="info-group">
+        <span class="info-label">Email:</span>
+        <div class="info-value" th:text="${booking.email}"></div>
+      </div>
+
+      <div class="info-group">
+        <span class="info-label">PhoneNumber:</span>
+        <div class="message-box" th:text="${booking.phoneNumber}"></div>
+      </div>
+
+      <div class="info-group">
+        <span class="info-label">Number Of People:</span>
+        <div class="info-value" th:text="${booking.personCount}"></div>
+      </div>
+
+      <div class="info-group">
+        <span class="info-label">DateTime:</span>
+        <div class="message-box" th:text="${booking.dateTime}"></div>
+      </div>
+
+      <a href="/admin/booking" class="btn-back">Back</a>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

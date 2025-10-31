@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html
+        xmlns:th="http://www.thymeleaf.org"
+        xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+        layout:decorate="~{admin/layout}"
+
+>
+<head>
+  <meta charset="UTF-8">
+  <title>Menu</title>
+</head>
+<body layout:fragment="layout">
+<div class="container-fluid">
+  <h1>Menu Page</h1>
+  <a href="/admin/menu/create" class="btn btn-outline-primary my-3">
+    <i class="bi bi-plus-lg"></i> Create
+  </a>
+  <table class="table table-striped">
+    <thead>
+    <tr>
+      <th scope="col">Id</th>
+      <th scope="col">Name</th>
+      <th scope="col">Price</th>
+      <th scope="col">Description</th>
+      <th scope="col">ImageUrl</th>
+      <th scope="col">Category</th>
+      <th scope="col">Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="product : ${products}">
+      <th th:text="${product.id}" scope="row"></th>
+      <td th:text="${product.name}"></td>
+      <td th:text="${product.price}"></td>
+      <td th:text="${product.description}"></td>
+      <td th:text="${product.imageUrl}"></td>
+      <td th:text="${product.category}"></td>
+      <td>
+        <a class="btn btn-warning" th:href="'/admin/menu/edit/'+${product.id}">Edit</a>
+        <a class="btn btn-danger" th:href="'/admin/menu/remove/'+${product.id}">Remove</a>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>

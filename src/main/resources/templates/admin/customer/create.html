@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html
+        xmlns:th="http://www.thymeleaf.org"
+        xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" xmlns:type="http://www.w3.org/1999/xhtml"
+        layout:decorate="~{admin/layout}"
+>
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Page</title>
+</head>
+<body layout:fragment="layout">
+
+<div class="container">
+    <h2 class="mt-4 mb-3">CreateCustomer</h2>
+
+    <form method="post" action="/admin/customer/create" enctype="multipart/form-data">
+        <div class="mb-3">
+            <input type="hidden"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}"  />
+            <label for="name" class="form-label">Name</label>
+            <input id="name" name="name" type="text" class="form-control" placeholder="Enter name" required/>
+
+        </div>
+
+        <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <input id="description" name="description" type="text" class="form-control" placeholder="Enter description" required/>
+        </div>
+
+        <div class="mb-3">
+            <label for="profession" class="form-label">Profession</label>
+            <input id="profession" name="profession" type="text" class="form-control" placeholder="Enter profession" required/>
+        </div>
+
+
+
+        <div class="mb-3">
+            <label class="form-label">Upload Images</label>
+            <input name="imageUrl" type="text" class="form-control" placeholder="Image" required/>
+        </div>
+
+        <button type="submit" class="btn btn-success w-100">Create</button>
+    </form>
+</div>
+
+</body>
+</html>

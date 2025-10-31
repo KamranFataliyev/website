@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html
+        xmlns:th="http://www.thymeleaf.org"
+        xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+        layout:decorate="~{admin/layout}"
+
+>
+<head>
+  <meta charset="UTF-8">
+  <title>Campaign</title>
+</head>
+<body layout:fragment="layout">
+<div class="container-fluid">
+  <h1>Campaign Page</h1>
+  <a href="/admin/campaign/create" class="btn btn-outline-primary my-3">
+    <i class="bi bi-plus-lg"></i> Create
+  </a>
+  <table class="table table-striped">
+    <thead>
+    <tr>
+      <th scope="col">Id</th>
+      <th scope="col">Name</th>
+      <th scope="col">Percent</th>
+      <th scope="col">ImageUrl</th>
+      <th scope="col">Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="campaign : ${campaigns}">
+      <th th:text="${campaign.id}" scope="row"></th>
+      <td th:text="${campaign.name}"></td>
+      <td th:text="${campaign.percent}"></td>
+      <td th:text="${campaign.imageUrl}"></td>
+      <td>
+        <a class="btn btn-warning" th:href="'/admin/campaign/edit/'+${campaign.id}">Edit</a>
+        <a class="btn btn-danger" th:href="'/admin/campaign/remove/'+${campaign.id}">Remove</a>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html
+        xmlns:th="http://www.thymeleaf.org"
+        xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+        layout:decorate="~{admin/layout}"
+
+>
+<head>
+  <meta charset="UTF-8">
+  <title>Title</title>
+</head>
+<body layout:fragment="layout">
+<div class="container-fluid">
+  <h1>Title Page</h1>
+  <table class="table table-striped">
+    <thead>
+    <tr>
+      <th scope="col">Id</th>
+      <th scope="col">Name</th>
+      <th scope="col">Description</th>
+      <th scope="col">ButtonName</th>
+      <th scope="col">Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="title : ${titles}">
+      <th th:text="${title.id}" scope="row"></th>
+      <td th:text="${title.name}"></td>
+      <td th:text="${title.description}"></td>
+      <td th:text="${title.buttonText}"></td>
+      <td>
+        <a class="btn btn-warning" th:href="'/admin/title/edit/'+${title.id}">Edit</a>
+        <a class="btn btn-danger" th:href="'/admin/title/remove/'+${title.id}">Remove</a>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>
